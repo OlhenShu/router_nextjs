@@ -1,7 +1,7 @@
-import {Link} from "react-router-dom";
-import {users} from "../data/users";
+import Link from "next/link";
+import { users } from "@/data/users";
 
-export function UsersPage() {
+export default function UsersPage() {
     return (
         <div>
             <h1>Users List</h1>
@@ -9,9 +9,9 @@ export function UsersPage() {
             <ul style={{listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '10px'}}>
                 {users.map(user => (
                     <li key={user.id}>
-                        <Link style={{textDecoration: 'none', color: 'var(--accent)', fontWeight: 'bold'}} to={`/users/${user.id}`}>{user.name}</Link>
+                        <Link style={{textDecoration: 'none', color: 'var(--accent)', fontWeight: 'bold'}} href={`/users/${user.id}`}>{user.name}</Link>
                     </li>))}
             </ul>
         </div>
-    )
+    );
 }
